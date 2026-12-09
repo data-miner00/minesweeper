@@ -38,17 +38,22 @@ int main(int argc, char *argv[]) {
     noecho();             // don't auto-print typed characters
     keypad(stdscr, TRUE); // let getch() return arrow keys etc. as single KEY_* constants
     curs_set(1);          // primary cursor
-    start_color();        // enable colors
-    init_pair(PAIR_COUNT_1, COLOR_BLUE, COLOR_BLACK);
-    init_pair(PAIR_COUNT_2, COLOR_GREEN, COLOR_BLACK);
-    init_pair(PAIR_COUNT_3, COLOR_RED, COLOR_BLACK);
-    init_pair(PAIR_COUNT_4, COLOR_MAGENTA, COLOR_BLACK);
-    init_pair(PAIR_COUNT_5, COLOR_YELLOW, COLOR_BLACK);
-    init_pair(PAIR_COUNT_6, COLOR_CYAN, COLOR_BLACK);
-    init_pair(PAIR_COUNT_7, COLOR_WHITE, COLOR_BLACK);
-    init_pair(PAIR_COUNT_8, COLOR_WHITE, COLOR_BLACK);
-    init_pair(PAIR_FLAG, COLOR_YELLOW, COLOR_BLACK);
-    init_pair(PAIR_MINE, COLOR_RED, COLOR_BLACK);
+                          //
+    if (has_colors()) {
+        start_color();        // enable colors
+        use_default_colors(); // allow default terminal background color
+
+        init_pair(PAIR_COUNT_1, COLOR_BLUE, COLOR_BLACK);
+        init_pair(PAIR_COUNT_2, COLOR_GREEN, COLOR_BLACK);
+        init_pair(PAIR_COUNT_3, COLOR_RED, COLOR_BLACK);
+        init_pair(PAIR_COUNT_4, COLOR_MAGENTA, COLOR_BLACK);
+        init_pair(PAIR_COUNT_5, COLOR_YELLOW, COLOR_BLACK);
+        init_pair(PAIR_COUNT_6, COLOR_CYAN, COLOR_BLACK);
+        init_pair(PAIR_COUNT_7, COLOR_WHITE, COLOR_BLACK);
+        init_pair(PAIR_COUNT_8, COLOR_WHITE, COLOR_BLACK);
+        init_pair(PAIR_FLAG, COLOR_YELLOW, COLOR_BLACK);
+        init_pair(PAIR_MINE, COLOR_RED, COLOR_BLACK);
+    }
 
     bool is_running = true;
     bool is_materialized = false;
