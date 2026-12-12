@@ -21,8 +21,8 @@ enum {
 void draw_board(int size, int cursorRow, int cursorCol, Cell board[][size], bool is_reveal_all);
 
 int main(int argc, char *argv[]) {
-    initscr();            // enter curses mode, takes over the terminal
     MinesweeperArgs args = parse_minesweeper_args(argc, argv);
+    initscr(); // enter curses mode, takes over the terminal
     int size = args.fullscreen ? LINES : args.size;
     int numMines = args.numMines;
 

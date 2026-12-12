@@ -18,7 +18,7 @@ int main(int argc, char **argv) {
     printf("Welcome to Minesweeper!\n");
 
     // Using malloc manual memory management
-    Cell (*board)[size] = malloc(sizeof(Cell[size][size]));
+    Cell(*board)[size] = malloc(sizeof(Cell[size][size]));
 
     if (board == NULL) {
         fprintf(stderr, "Error allocating board\n");
