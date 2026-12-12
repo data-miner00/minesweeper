@@ -8,10 +8,10 @@ build/Makefile:
 	cmake -S . -B build
 
 run: build
-	./build/Minesweeper
+	./build/Minesweeper $(ARGS)
 
 run-ncurses: build
-	./build/MinesweeperNcurses
+	./build/MinesweeperNcurses $(ARGS)
 
 rn: run-ncurses
 

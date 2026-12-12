@@ -10,7 +10,7 @@ void print_board(int size, Cell board[][size], bool is_reveal_all);
 
 int main(int argc, char **argv) {
     MinesweeperArgs args = parse_minesweeper_args(argc, argv);
-    int size = args.size;
+    int size = args.fullscreen ? 9 : args.size;
     int numMines = args.numMines;
     bool isMaterialized = false;
 

@@ -19,7 +19,7 @@ static bool parse_int_arg(const char *str, int *out) {
 }
 
 MinesweeperArgs parse_minesweeper_args(int argc, char *argv[]) {
-    MinesweeperArgs args = {.size = 9, .numMines = 10};
+    MinesweeperArgs args = {.size = 9, .numMines = 10, .fullscreen = false};
 
     if (argc > 2) {
         if (strcmp(argv[1], "--size") == 0 || strcmp(argv[1], "-s") == 0) {
@@ -34,6 +34,7 @@ MinesweeperArgs parse_minesweeper_args(int argc, char *argv[]) {
             }
         }
     }
+
     if (argc > 4) {
         if (strcmp(argv[3], "--size") == 0 || strcmp(argv[3], "-s") == 0) {
             if (!parse_int_arg(argv[4], &args.size)) {
@@ -45,6 +46,14 @@ MinesweeperArgs parse_minesweeper_args(int argc, char *argv[]) {
                 fprintf(stderr, "Invalid value for %s: %s\n", argv[3], argv[4]);
                 exit(1);
             }
+        }
+    }
+
+    if (argc > 5) {
+        // ignore other args for now
+        if (strcmp(argv[5], "--fullscreen") == 0 || strcmp(argv[5], "-f") == 0) {
+            printf("Fullscreen mode enabled\n");
+            args.fullscreen = true;
         }
     }
 

@@ -14,12 +14,14 @@ make build
 
 ```
 make run
+make run ARGS="--size 99 -m -f"
 ```
 
 3. Minesweeper TUI
 
 ```
 make rn
+make rn ARGS="--size 99 -m 20 -f"
 ```
 
 4. Test
