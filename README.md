@@ -35,3 +35,13 @@ make test
 ```
 make format
 ```
+
+### With Zig
+
+```
+nix-shell
+zig build run
+zig build format
+zig build hello # for fun
+```
+
