@@ -58,6 +58,12 @@ set_tests_properties(
   PASS_REGULAR_EXPRESSION "size=3 mines=8"
 )
 
+add_test(NAME args_unknown_error COMMAND test_args --blah 8)
+set_tests_properties(
+  args_unknown_error PROPERTIES
+  PASS_REGULAR_EXPRESSION "Unknown argument: --blah"
+)
+
 
 # Test board.c
 add_executable(

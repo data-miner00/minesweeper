@@ -45,6 +45,9 @@ MinesweeperArgs parse_minesweeper_args(int argc, char *argv[]) {
         } else if (strcmp(current, "--fullscreen") == 0 || strcmp(current, "-f") == 0) {
             printf("Fullscreen mode enabled\n");
             args.fullscreen = true;
+        } else {
+            fprintf(stderr, "Unknown argument: %s\n", current);
+            exit(1);
         }
     }
 
