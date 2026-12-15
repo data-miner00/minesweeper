@@ -31,6 +31,7 @@ MinesweeperArgs parse_minesweeper_args(int argc, char *argv[]) {
                 fprintf(stderr, "Invalid value for %s: %s\n", current, argv[i + 1]);
                 exit(1);
             }
+            i++;
         } else if (strcmp(current, "--mines") == 0 || strcmp(current, "-m") == 0) {
             if (argc <= i + 1) {
                 fprintf(stderr, "Missing value for %s\n", current);
@@ -40,6 +41,7 @@ MinesweeperArgs parse_minesweeper_args(int argc, char *argv[]) {
                 fprintf(stderr, "Invalid value for %s: %s\n", current, argv[i + 1]);
                 exit(1);
             }
+            i++;
         } else if (strcmp(current, "--fullscreen") == 0 || strcmp(current, "-f") == 0) {
             printf("Fullscreen mode enabled\n");
             args.fullscreen = true;
