@@ -20,25 +20,27 @@ MinesweeperArgs parse_minesweeper_args(int argc, char *argv[]) {
     MinesweeperArgs args = {.size = 9, .numMines = 10, .fullscreen = false};
 
     for (int i = 1; i < argc; ++i) {
-        if (strcmp(argv[i], "--size") == 0 || strcmp(argv[i], "-s") == 0) {
+        char *current = argv[i];
+
+        if (strcmp(current, "--size") == 0 || strcmp(current, "-s") == 0) {
             if (argc <= i + 1) {
-                fprintf(stderr, "Missing value for %s\n", argv[i]);
+                fprintf(stderr, "Missing value for %s\n", current);
                 exit(1);
             }
             if (!parse_int_arg(argv[i + 1], &args.size)) {
-                fprintf(stderr, "Invalid value for %s: %s\n", argv[i], argv[i + 1]);
+                fprintf(stderr, "Invalid value for %s: %s\n", current, argv[i + 1]);
                 exit(1);
             }
-        } else if (strcmp(argv[i], "--mines") == 0 || strcmp(argv[i], "-m") == 0) {
+        } else if (strcmp(current, "--mines") == 0 || strcmp(current, "-m") == 0) {
             if (argc <= i + 1) {
-                fprintf(stderr, "Missing value for %s\n", argv[i]);
+                fprintf(stderr, "Missing value for %s\n", current);
                 exit(1);
             }
             if (!parse_int_arg(argv[i + 1], &args.numMines)) {
-                fprintf(stderr, "Invalid value for %s: %s\n", argv[i], argv[i + 1]);
+                fprintf(stderr, "Invalid value for %s: %s\n", current, argv[i + 1]);
                 exit(1);
             }
-        } else if (strcmp(argv[i], "--fullscreen") == 0 || strcmp(argv[i], "-f") == 0) {
+        } else if (strcmp(current, "--fullscreen") == 0 || strcmp(current, "-f") == 0) {
             printf("Fullscreen mode enabled\n");
             args.fullscreen = true;
         }
