@@ -43,5 +43,6 @@ nix-shell
 zig build run
 zig build format
 zig build hello # for fun
+zig build test --summary all
 ```
 
