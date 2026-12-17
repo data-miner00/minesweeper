@@ -21,6 +21,8 @@ pkgs.mkShellNoCC {
     gdb # for debugging
     zig
     zls
+    meson
+    ninja
   ];
 
   buildInputs = with pkgs; [

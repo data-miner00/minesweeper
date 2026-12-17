@@ -1,5 +1,5 @@
 # basically a command runner
-.PHONY: build run run-ncurses rn test format format-check
+.PHONY: build run run-ncurses rn test format format-check build-meson run-meson run-meson-cli
 
 build: build/Makefile
 	cmake --build build
@@ -19,7 +19,23 @@ test: build
 	cd build && ctest --output-on-failure
 
 format:
-	find . -path ./build -prune -o \( -name '*.c' -o -name '*.h' \) -print | xargs clang-format -i
+	find . \( -path ./build -o -path ./builddir \) -prune -o \( -name '*.c' -o -name '*.h' \) -print | xargs clang-format -i
 
 format-check:
-	find . -path ./build -prune -o \( -name '*.c' -o -name '*.h' \) -print | xargs clang-format --dry-run --Werror
+	find . \( -path ./build -o -path ./builddir \) -prune -o \( -name '*.c' -o -name '*.h' \) -print | xargs clang-format --dry-run --Werror
+
+clean:
+	@rm -rf build builddir
+
+builddir/build.ninja:
+	meson setup builddir
+
+build-meson: builddir/build.ninja
+	meson compile -C builddir
+
+run-meson: build-meson
+	./builddir/minesweeper
+
+run-meson-cli: build-meson
+	./builddir/minesweeper-cli
+

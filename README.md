@@ -46,3 +46,22 @@ zig build hello # for fun
 zig build test --summary all
 ```
 
+### With Meson
+
+```
+meson setup builddir
+meson compile -C builddir
+./builddir/minesweeper
+```
+
+Or
+
+```
+make clean && make run-meson
+```
+
+## References
+
+- [Zig](https://ziglang.org/)
+- [Meson](https://mesonbuild.com/index.html)
+
