@@ -1,5 +1,5 @@
 # basically a command runner
-.PHONY: build run run-ncurses rn test format format-check build-meson run-meson run-meson-cli
+.PHONY: build run run-ncurses rn test format format-check build-meson run-meson run-meson-cli clean
 
 build: build/Makefile
 	cmake --build build

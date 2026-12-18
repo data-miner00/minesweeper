@@ -14,7 +14,7 @@ make build
 
 ```
 make run
-make run ARGS="--size 99 -m -f"
+make run ARGS="--size 99 -m 20 -f"
 ```
 
 3. Minesweeper TUI
@@ -49,15 +49,19 @@ zig build test --summary all
 ### With Meson
 
 ```
+nix-shell
 meson setup builddir
 meson compile -C builddir
 ./builddir/minesweeper
+./builddir/minesweeper-cli
 ```
 
 Or
 
 ```
+nix-shell
 make clean && make run-meson
+make clean && make run-meson-cli
 ```
 
 ### With Nix flakes
