@@ -60,6 +60,14 @@ Or
 make clean && make run-meson
 ```
 
+### With Nix flakes
+
+```
+nix run       # build and start the game
+nix build     # build only; the game lands in ./result/bin/minesweeper
+nix develop   # dev shell, same tools as nix-shell
+```
+
 ## References
 
 - [Zig](https://ziglang.org/)
