@@ -30,6 +30,22 @@ pub fn build(b: *std.Build) void {
         "-Wpedantic",
     };
 
+    const sharedMod = b.createModule(.{
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+    });
+
+    sharedMod.addCSourceFiles(.{
+        .files = &logicFiles,
+        .flags = &cFlags,
+    });
+
+    const sharedLibrary = b.addLibrary(.{
+        .name = "shared",
+        .root_module = sharedMod,
+    });
+
     // ncurses
     const mod = b.createModule(.{
         .target = target,
@@ -42,7 +58,7 @@ pub fn build(b: *std.Build) void {
         .root_module = mod,
     });
 
-    mod.addCSourceFiles(.{ .files = &logicFiles, .flags = &cFlags });
+    mod.linkLibrary(sharedLibrary);
 
     mod.addCSourceFile(.{ .file = b.path("src/main_ncurses.c"), .flags = &cFlags });
 
@@ -77,7 +93,7 @@ pub fn build(b: *std.Build) void {
         .root_module = cliMod,
     });
 
-    cliMod.addCSourceFiles(.{ .files = &logicFiles, .flags = &cFlags });
+    cliMod.linkLibrary(sharedLibrary);
 
     cliMod.addCSourceFile(.{ .file = b.path("src/main.c"), .flags = &cFlags });
 
