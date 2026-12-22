@@ -90,6 +90,8 @@ int main(int argc, char *argv[]) {
                 col++;
             break;
         case 'r':
+        case '\n':
+        case KEY_ENTER:
             if (!is_materialized) {
                 place_mine(size, numMines, row, col, board);
                 compute_counts(size, board);

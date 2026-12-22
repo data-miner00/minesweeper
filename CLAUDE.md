@@ -46,7 +46,7 @@ Two frontends share one engine, all under `src/`:
 - `cell.h`: `Cell { bool is_mine; int adjacent_count; bool is_revealed; bool is_flagged; }`. Game state is a `size × size` grid of these.
 - `coord.h`: `Coord { int row; int col; }`, the element type for the stack/queue flood fills.
 - `main.c`: console frontend. It owns `print_board` (`printf`) and a `scanf(" %c %d %d")` REPL for `r`/`f`/`q` + row + column. The leading space in the format skips the newline left over from the previous line.
-- `main_ncurses.c`: ncurses frontend. It owns `draw_board` (`mvprintw`, with color pairs for counts 1–8, flags and mines) and a `getch()` loop: arrow keys or `hjkl` move, `r` reveals, `f` toggles a flag (and the "Total flagged" counter), `q` quits.
+- `main_ncurses.c`: ncurses frontend. It owns `draw_board` (`mvprintw`, with color pairs for counts 1–8, flags and mines) and a `getch()` loop: arrow keys or `hjkl` move, `r` or Enter reveals, `f` toggles a flag (and the "Total flagged" counter), `q` quits.
 
 Design points that span files:
 - **Dynamic board size.** Every board function takes `int size` first, then `Cell board[][size]`, because a VLA parameter's dimension can only refer to an earlier parameter. The frontends allocate the board differently on purpose, as a learning contrast: `main.c` uses the heap (`Cell (*board)[size] = malloc(...)`, `free`d at exit) and `main_ncurses.c` uses a stack VLA (`Cell board[size][size]`).
