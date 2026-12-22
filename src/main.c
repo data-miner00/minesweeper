@@ -29,12 +29,29 @@ int main(int argc, char **argv) {
 
     int row, col;
     char cmd;
+    char buf[255];
 
     print_board(size, board, false);
 
     while (true) {
         printf("Enter cmd (f/r/q), row, column (0-%d): ", size - 1);
-        scanf(" %c %d %d", &cmd, &row, &col);
+
+        // if null, means stdin terminated, nothing useful we can do, break
+        if (fgets(buf, sizeof buf, stdin) == NULL) {
+            break;
+        }
+
+        int count = sscanf(buf, " %c %d %d", &cmd, &row, &col);
+
+        if (count >= 1 && cmd == 'q') {
+            printf("Goodbye!\n");
+            break;
+        }
+
+        if (count != 3) {
+            printf("Invalid command\n");
+            continue;
+        }
 
         if (row < 0 || row >= size || col < 0 || col >= size) {
             printf("Invalid row or column\n");
@@ -77,9 +94,6 @@ int main(int argc, char **argv) {
             board[row][col].is_flagged = !board[row][col].is_flagged;
 
             print_board(size, board, false);
-        } else if (cmd == 'q') {
-            printf("Goodbye!\n");
-            break;
         } else {
             printf("Invalid command\n");
         }
